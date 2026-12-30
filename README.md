@@ -30,26 +30,28 @@ XPM2ADG is made for one thing: taking the MPC kits **you own** with you to Live.
 
 ## What you need
 
-- A Mac with Apple Silicon and macOS 13 or later
+- A Mac with Apple Silicon and macOS 13 or later, or a PC with 64-bit Windows 10 or 11
 - Ableton Live 12. It was made and tested with **Live 12.4.17 Suite**. Keygroups need Sampler, and some effects use devices that only come with Suite, a few of them Max for Live. Other editions and older 12 versions are untested.
 - MPC programs with their WAV files in the same folder
 
 ## Install
 
-1. Download the zip, unzip it and move the app to your Applications folder.
-2. Open it. The app is not signed by Apple, so macOS blocks it the first time.
-3. Open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**. You only do this once.
+Download the zip for your system from the [Releases](../../releases) page and unzip it.
+
+**Mac:** Move the app to your Applications folder and open it. The app is not signed by Apple, so macOS blocks it the first time. Open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**. You only do this once.
+
+**Windows:** Keep the whole folder together and open `XPM2ADG 2.3.exe` in it. The app is not signed, so Windows may show a blue warning the first time. Click **More info > Run anyway**.
 
 ## Use
 
 1. Click **Add expansion folders…** or **Add XPMs…**, or drop them on the window.
-2. Choose an output folder. It must be outside your original kits.
+2. Choose an output folder. It must be outside your original kits. On Windows take a short path such as `D:\XPM2ADG`, because it stops at 260 characters.
 3. Click **Convert**. macOS may ask for access to the folders.
 4. Drag the `.adg` files into Live. Keep the `Samples` folder next to them, because the racks use the WAVs in it.
 
 You can cancel at any time. To go on later, start again and choose **Skip** for the kits that are already there.
 
-The app is in Korean on a Korean Mac and in English everywhere else. The button at the bottom switches the language.
+The app is in Korean on a Korean system and in English everywhere else. The button at the bottom switches the language.
 
 ## What it does not convert
 
@@ -64,7 +66,7 @@ In the author's library of about 3,300 programs, about 3,200 were converted. The
 
 The whole source is in [`source`](source). The app on the Releases page is built from it by GitHub, not on the author's computer: the [Build](../../actions) log shows every step, and `SHA256.txt` has the checksum of the zip.
 
-To build it on your own Mac you need Python 3.12:
+To build it yourself you need Python 3.12. On a Mac:
 
 ```sh
 cd source

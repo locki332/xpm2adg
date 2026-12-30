@@ -12,14 +12,14 @@ XPM2ADG is not affiliated with any of these projects.
 1. Qt 6.10 and Qt for Python (PySide6, Shiboken6) 6.10.3 - GNU LGPL version 3
    Copyright (C) The Qt Company Ltd. and other contributors.
    Used unmodified and linked dynamically. The libraries are separate files inside the app, in
-   Contents/Frameworks/PySide6, and may be replaced by your own builds of the same version.
-   After replacing a file, sign the app again: codesign --force --deep --sign - XPM2ADG.app
+   Contents/Frameworks/PySide6 (Mac) or _internal/PySide6 (Windows), and may be replaced by your own builds of the same
+   version. On a Mac, sign the app again after that: codesign --force --deep --sign - XPM2ADG.app
    Source code: https://download.qt.io/official_releases/qt/6.10/ and
    https://download.qt.io/official_releases/QtForPython/pyside6/
    Third-party code in Qt: https://doc.qt.io/qt-6/licenses-used-in-qt.html
    The LGPL adds to the GNU GPL version 3, which is at the end of this file.
 2. Python - PSF License Agreement
-3. PyObjC 11.1 - MIT License
+3. PyObjC 11.1 (Mac only) - MIT License
 4. PyInstaller 6.22.3 bootloader - GNU GPL version 2 or later with the Bootloader Exception
 
 
