@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+.venv/
+source/build/
+source/dist/
+XPM2ADG Logs/
