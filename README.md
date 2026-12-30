@@ -14,7 +14,19 @@ XPM2ADG is free. If it saves you time, you can support it on [Ko-fi](https://ko-
 - **Whole expansions at once.** Choose a folder and every program in it is converted. Samples are copied and shared between the kits of an expansion, and your original files are not changed.
 - **A log** lists only what failed or sounds different from the MPC.
 
-It aims for the same character, not a bit-for-bit copy. Converted kits are quieter than on the MPC on purpose, to leave headroom.
+## It is not a 100 % copy
+
+The MPC and Live have different sound engines. Filters, envelopes, LFOs and effects do not work the same way in both, and some MPC settings have no counterpart in Live at all. XPM2ADG aims for the same character: many settings were measured on both sides and matched, others are the closest that Live offers. The log names the known differences of each kit. Converted kits are usually quieter than on the MPC, to leave headroom.
+
+So please use your ears, and keep your original kits.
+
+## For your own kits
+
+XPM2ADG is made for one thing: taking the MPC kits **you own** with you to Live. It contains no samples, kits or presets, and it does not unlock anything. Please do not use it to pass on packs that you have no right to share.
+
+## Compatibility
+
+54 packs were converted while making this app. See the [compatibility list](COMPATIBILITY.md).
 
 ## What you need
 
@@ -64,9 +76,21 @@ sh build.sh
 
 The device templates in `templates.gz` and `effects.gz` are Live's own default devices without any preset or pack content. `prepare_templates.py` shows how they were made.
 
+## How it was made
+
+One MPC and Live user made this app with [Claude Code](https://claude.com/claude-code). Yes, it is vibe coded: the AI wrote the code, the human had the ideas, listened to the kits and said what was wrong. MPC and Live were recorded side by side to measure the settings, and automatic tests check the converter. There can still be bugs. That is one reason why the whole source is here.
+
+## What about Live 13?
+
+XPM2ADG was made and tested with Live 12. I do not own Live 13 and have no plans to buy it right now. If you would like the app to keep up with it, a tip on [Ko-fi](https://ko-fi.com/xpm2adg) helps to pay for the upgrade. It is a tip, not an order: I cannot promise when or whether a version for Live 13 will come. The source is open, so anyone else may do it too.
+
 ## Problems and ideas
 
 Please [open an issue](../../issues) and add what the log says. The log is in the `XPM2ADG Logs` folder, next to the app or in the output folder. **Issues are public and the log contains your folder paths and kit names**, so take out what you do not want to show.
+
+## License
+
+XPM2ADG is free software under the [GNU General Public License, version 3](LICENSE). You may use, change and share it. If you share a changed version, you have to share its source under the same license.
 
 ## Legal
 
