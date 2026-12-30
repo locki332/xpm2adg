@@ -333,7 +333,7 @@ class Tests(unittest.TestCase):
         clock = iter(range(0, 10_000, 60))
         with patch.object(gui.time, 'monotonic', lambda: next(clock)):
             seen, _ = self.run_job(lambda job, path: (self.out/'Drums'/path.name, ''))
-        self.assertIn('폴더 접근', seen[0])  # nothing to go by yet
+        self.assertIn('폴더 접근' if sys.platform == 'darwin' else '계산 중', seen[0])  # nothing to go by yet
         self.assertEqual([s.split('    ')[1].split(' · ')[0] for s in seen[1:4]], ['약 6분 남음', '약 3분 남음', '약 1분 남음'])
 
     def test_cancel_button(self):
@@ -411,14 +411,13 @@ class Tests(unittest.TestCase):
         text = logs[0].finish().read_text(encoding='utf-8')
         self.assertTrue(text.endswith(f'\n\n{note}\n[보류] C.xpm · A01 · 이유\n'))
         self.assertNotIn('A.xpm',text)
-        app.chmod(0o500); (app/'XPM2ADG Logs').chmod(0o500)
-        try:
-            self.assertEqual(RunLog('1', out, app).path.parent, out/'XPM2ADG Logs')
-        finally:
-            app.chmod(0o700); (app/'XPM2ADG Logs').chmod(0o700)
+        blocked = app/'blocked'
+        blocked.mkdir()
+        (blocked/'XPM2ADG Logs').touch()  # no folder can be made here
+        self.assertEqual(RunLog('1', out, blocked).path.parent, out/'XPM2ADG Logs')
         with patch('sys.frozen', True, create=True), patch('sys.executable', '/x/Tools/XPM2ADG 1.app/Contents/MacOS/XPM2ADG 1'):
             from runlog import app_folder
-            self.assertEqual(app_folder(), Path('/x/Tools'))
+            self.assertEqual(app_folder(), Path('/x/Tools').resolve())
 
 
 if __name__ == '__main__':
