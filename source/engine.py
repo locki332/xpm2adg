@@ -220,7 +220,8 @@ def round_robin(simpler, play):
 
 def set_file_ref(ref, path, relative, size=0):
     for field, value in {
-        'Path': path, 'RelativePath': relative.as_posix(), 'RelativePathType': 1,
+        'Path': path.as_posix(), 'RelativePath': relative.as_posix(),  # Live writes slashes on Windows too
+        'RelativePathType': 1,
         'OriginalFileSize': size, 'OriginalCrc': 0, 'LivePackId': '', 'LivePackName': '',
     }.items():
         assign(ref, field, value)

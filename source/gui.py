@@ -4,7 +4,7 @@ import sys
 import time
 from pathlib import Path
 from PySide6.QtCore import QCoreApplication, QLocale, QThread, Signal, QUrl, Qt, Slot, QSettings
-from PySide6.QtGui import QDesktopServices, QPalette
+from PySide6.QtGui import QDesktopServices, QIcon, QPalette
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QDialog, QDoubleSpinBox, QFileDialog, QHBoxLayout, QLabel,
     QAbstractItemView, QHeaderView, QSplitter, QStyle, QTreeWidget, QTreeWidgetItem,
@@ -151,11 +151,40 @@ def stay_awake():
         return None
 
 
+def windows_full_speed():
+    import ctypes
+    kernel = ctypes.windll.kernel32
+    state = kernel.SetThreadExecutionState
+    state.argtypes, state.restype = [ctypes.c_uint32], ctypes.c_uint32
+    kernel.GetCurrentProcess.restype = ctypes.c_void_p
+    kernel.SetProcessInformation.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p, ctypes.c_uint32]
+
+    def throttling(mask):
+        # ProcessPowerThrottling, version 1: execution speed under our control (mask 1) and off, or left to Windows (0).
+        setting = (ctypes.c_uint32 * 3)(1, mask, 0)
+        kernel.SetProcessInformation(kernel.GetCurrentProcess(), 4, setting, ctypes.sizeof(setting))
+    try:
+        state(0x80000001)  # continuous, system required: the screen may still turn off
+        throttling(1)
+    except (AttributeError, OSError):  # an older Windows
+        pass
+
+    def relax():
+        state(0x80000000)
+        try:
+            throttling(0)
+        except (AttributeError, OSError):
+            pass
+    return relax
+
+
 def full_speed():
     """Keep macOS from slowing the app down while its window is covered (App Nap: a third of the speed, 2026-12-30).
 
-    Returns what ends that again.
+    Windows is told the same, and not to sleep. Returns what ends that again, to be called in the same thread.
     """
+    if sys.platform == 'win32':
+        return windows_full_speed()
     if sys.platform != 'darwin':
         return lambda: None
     try:
@@ -243,7 +272,7 @@ class Job(QThread):
                     stopped = True
                     break
                 left = self.remaining(started, done, whole - done)
-                self.status.emit(f'{i+1} / {total}    ' + (f'{left} · {path.name}' if left else tr(f'남은 시간 계산 중 · {path.name}') if i else tr(f'{path.name} · 폴더 접근 요청이 뜨면 확인해 줘')))
+                self.status.emit(f'{i+1} / {total}    ' + (f'{left} · {path.name}' if left else tr(f'남은 시간 계산 중 · {path.name}') if i or sys.platform != 'darwin' else tr(f'{path.name} · 폴더 접근 요청이 뜨면 확인해 줘')))
                 done += work[i]
                 try:
                     dest, info = build(path, self.output, expansion=expansion, catalogs=catalogs, on_conflict=self.decide, **self.options,
@@ -689,6 +718,8 @@ if __name__ == '__main__':
         sys.exit(convert_only(*sys.argv[2:]))
     app = QApplication(sys.argv)
     app.setApplicationName('XPM2ADG')
+    if sys.platform == 'win32':  # the Mac takes it from the app
+        app.setWindowIcon(QIcon(str(Path(__file__).with_name('XPM2ADG.ico'))))
     app.preferences = QSettings('XPM2ADG', 'XPM2ADG')
     lang.use(first_language(app.preferences))
     app.window = Window(app.preferences)
