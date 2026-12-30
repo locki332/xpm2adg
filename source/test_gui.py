@@ -315,6 +315,27 @@ class Tests(unittest.TestCase):
         self.assertEqual(calls, ['begin', 'kit', 'activity'])
         gui.full_speed()()  # the real one
 
+    def test_hidden_mac_files(self):
+        # "._name" files come along when a Mac copies a pack to another drive.
+        for path in list(SG.parent.iterdir()):
+            (self.src/path.name).write_bytes(path.read_bytes())
+            (self.src/('._'+path.name)).write_bytes(b'\x00\x05\x16\x07')
+        self.assertEqual(run_gui([self.src/SG.name], self.out), '성공 1    보류 0    실패 0')
+        import gui
+        self.assertEqual([p.name for p in self.src.iterdir() if gui.is_xpm(p)], [SG.name])
+
+    def test_window_in_the_middle(self):
+        import gui
+        QApplication.instance() or QApplication([])
+        area = QApplication.primaryScreen().availableGeometry()
+        for size in ((600, 400), (99_999, 99_999)):
+            w = gui.QWidget()
+            w.resize(*size)
+            w.move(-5000, -5000)
+            gui.centre(w)
+            self.assertTrue(area.contains(w.geometry()))
+            self.assertLessEqual((w.geometry().center() - area.center()).manhattanLength(), 2)
+
     def test_time_left(self):
         import gui
         # Kits of a folder with many samples count for more.

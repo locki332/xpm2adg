@@ -328,7 +328,7 @@ def build(source, output, separate=False, level=-DEFAULT_HEADROOM_DB, progress=l
     notes = {int(n.get('number')): n.findtext('Note') for n in program.findall('PadNoteMap/PadNote')}
     files = {}
     for sample in source.parent.iterdir():
-        if sample.suffix.lower() == '.wav':
+        if sample.suffix.lower() == '.wav' and not sample.name.startswith('._'):
             files.setdefault(sample.stem.casefold(), []).append(sample)
 
     with gzip.open(Path(__file__).with_name('templates.gz')) as preset:

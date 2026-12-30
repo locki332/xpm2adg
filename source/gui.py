@@ -38,7 +38,17 @@ def first_language(preferences):
 
 
 def is_xpm(path):
-    return path.suffix.lower() == '.xpm' and path.is_file()
+    # A Mac leaves a hidden ._name beside every file it copies to a drive of another system.
+    return path.suffix.lower() == '.xpm' and not path.name.startswith('._') and path.is_file()
+
+
+def centre(window):
+    """Put a window in the middle of the main screen, whatever its size and scaling, and no larger than it."""
+    area = QApplication.primaryScreen().availableGeometry()
+    window.resize(window.size().boundedTo(area.size()))
+    place = window.rect()
+    place.moveCenter(area.center())
+    window.move(place.topLeft())
 
 
 def select_expansions(parent):
@@ -723,5 +733,6 @@ if __name__ == '__main__':
     app.preferences = QSettings('XPM2ADG', 'XPM2ADG')
     lang.use(first_language(app.preferences))
     app.window = Window(app.preferences)
+    centre(app.window)
     app.window.show()
     sys.exit(app.exec())
