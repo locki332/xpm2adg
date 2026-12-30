@@ -62,7 +62,6 @@ jobs:
 
   windows:
     runs-on: windows-latest
-    needs: mac
     defaults:
       run:
         working-directory: source
@@ -111,7 +110,9 @@ jobs:
           subject-path: source/dist/*.zip
       - name: Add to the draft release
         if: startsWith(github.ref, 'refs/tags/')
-        run: gh release upload "$GITHUB_REF_NAME" dist/*.zip dist/SHA256-windows.txt
+        run: |
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --draft --title "XPM2ADG $GITHUB_REF_NAME" || sleep 10
+          gh release upload "$GITHUB_REF_NAME" dist/*.zip dist/SHA256-windows.txt
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
