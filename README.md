@@ -6,6 +6,8 @@ Turns MPC drum and keygroup programs (`.xpm`) into racks for Ableton Live 12 (`.
 
 XPM2ADG is free. If it saves you time, you can support it on [Ko-fi](https://ko-fi.com/xpm2adg). Nothing is locked.
 
+<img src="screenshot.png" width="800" alt="The XPM2ADG window: add XPMs or expansion folders, choose an output folder, convert">
+
 ## What it does
 
 - **Drum programs** become a Drum Rack with a Simpler per pad: samples, layers, tuning, volume, pan, velocity, envelopes, filters, choke groups and loops with Warp.
