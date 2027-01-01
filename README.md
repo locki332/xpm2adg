@@ -47,7 +47,7 @@ Download the zip for your system from the [Releases](../../releases) page and un
 
 ## Use
 
-1. Click **Add expansion folders…** or **Add XPMs…**, or drop them on the window.
+1. Click **Add expansion folders…** or **Add XPMs…**, or drop them on the window. Add the **expansion folders themselves**, not the folder that holds them all ([why](#add-each-expansion-on-its-own)).
 2. Choose an output folder. It must be outside your original kits. On Windows take a short path such as `D:\XPM2ADG`, because it stops at 260 characters.
 3. Click **Convert**. macOS may ask for access to the folders.
 4. Drag the `.adg` files into Live. Keep the `Samples` folder next to them, because the racks use the WAVs in it.
@@ -55,6 +55,25 @@ Download the zip for your system from the [Releases](../../releases) page and un
 You can cancel at any time. To go on later, start again and choose **Skip** for the kits that are already there.
 
 The app is in Korean on a Korean system and in English everywhere else. The button at the bottom switches the language.
+
+### Add each expansion on its own
+
+XPM2ADG makes one pack out of each folder that you add. If your expansions are all in one folder, such as `MPC Content`, open it, select the expansions in it and add those. You can add many at once: hold ⌘ or Shift in the Mac's folder window, or select them in Finder or Explorer and drop them on the window.
+
+```
+Output folder                  <- add this one to Live
+├─ Ableton Folder Info         <- the previews
+├─ Deep House
+│  ├─ Drums                    <- the racks
+│  ├─ Samples
+│  └─ Reports
+└─ Korg M1
+   ├─ Instruments              <- the racks
+   ├─ Samples
+   └─ Reports
+```
+
+This way each expansion keeps its own racks and samples, so it is easy to find, convert again or delete. If you add `MPC Content` itself, the kits still work and have previews, but all expansions end up in one pack with their samples mixed together.
 
 ### Previews
 
