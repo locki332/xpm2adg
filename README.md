@@ -37,10 +37,6 @@ XPM2ADG is made for one thing: taking the MPC kits **you own** with you to Live.
 - Ableton Live 12. It was made and tested with **Live 12.4.17 Suite**. Keygroups need Sampler, and some effects use devices that only come with Suite, a few of them Max for Live. Other editions and older 12 versions are untested.
 - MPC programs with their WAV files in the same folder
 
-### What about Live 13?
-
-No plans for now. I have a little son, and until he turns into a proper human being, the household budget is spoken for. So I am staying on Live 12, and so is XPM2ADG. Live normally opens racks from older versions, so your converted kits may well work in 13, but I cannot test that.
-
 ## Install
 
 Download the zip for your system from the [Releases](../../releases) page and unzip it.
@@ -120,7 +116,9 @@ One MPC and Live user made this app with [Claude Code](https://claude.com/claude
 
 ## What about Live 13?
 
-XPM2ADG was made and tested with Live 12. I do not own Live 13 and have no plans to buy it right now. If you would like the app to keep up with it, a tip on [Ko-fi](https://ko-fi.com/xpm2adg) helps to pay for the upgrade. It is a tip, not an order: I cannot promise when or whether a version for Live 13 will come. The source is open, so anyone else may do it too.
+No plans for now. I have a little son, and until he turns into a proper human being, the household budget is spoken for. So I am staying on Live 12, and so is XPM2ADG.
+
+Live normally opens racks from older versions, so your converted kits may well work in 13, but I cannot test that. The source is open, so anyone who wants to take it to Live 13 is welcome to.
 
 ## Problems and ideas
 
