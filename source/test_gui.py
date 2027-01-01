@@ -228,7 +228,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(run_gui([self.src],self.out),'성공 2    보류 0    실패 0')
         moved = self.root/'moved'
         (self.out/'src').rename(moved)
-        self.assertEqual(len(list(moved.rglob('*.WAV'))),16)
+        self.assertEqual(len([p for p in moved.rglob('*') if p.suffix=='.WAV' and INFO not in p.parts]),16)
         for group in ['Trap','House']:
             rack = moved/'Drums'/group/'Kit.adg'
             with gzip.open(rack) as f:
