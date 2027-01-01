@@ -52,6 +52,10 @@ Download the zip for your system from the [Releases](../../releases) page and un
 3. Click **Convert**. macOS may ask for access to the folders.
 4. Drag the `.adg` files into Live. Keep the `Samples` folder next to them, because the racks use the WAVs in it.
 
+You can cancel at any time. To go on later, start again and choose **Skip** for the kits that are already there.
+
+The app is in Korean on a Korean system and in English everywhere else. The button at the bottom switches the language.
+
 ### Previews
 
 Live plays previews only for folders that it knows as a Pack, so XPM2ADG makes your output folder one. In Live's browser click **Add Folder…** and choose **the output folder itself**, not a folder inside it. It shows up under **Packs**, and a click on a kit plays its preview.
@@ -61,10 +65,6 @@ Live plays previews only for folders that it knows as a Pack, so XPM2ADG makes y
 - **Uninstall Live Pack** in Live moves the whole folder with your converted kits to the trash.
 - A preview made from the samples is dry: it has no filters and no effects.
 - There are no previews in the User Library or in a Live project folder.
-
-You can cancel at any time. To go on later, start again and choose **Skip** for the kits that are already there.
-
-The app is in Korean on a Korean system and in English everywhere else. The button at the bottom switches the language.
 
 ## What it does not convert
 
