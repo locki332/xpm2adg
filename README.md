@@ -37,6 +37,10 @@ XPM2ADG is made for one thing: taking the MPC kits **you own** with you to Live.
 - Ableton Live 12. It was made and tested with **Live 12.4.17 Suite**. Keygroups need Sampler, and some effects use devices that only come with Suite, a few of them Max for Live. Other editions and older 12 versions are untested.
 - MPC programs with their WAV files in the same folder
 
+### What about Live 13?
+
+No plans for now. I have a little son, and until he turns into a proper human being, the household budget is spoken for. So I am staying on Live 12, and so is XPM2ADG. Live normally opens racks from older versions, so your converted kits may well work in 13, but I cannot test that.
+
 ## Install
 
 Download the zip for your system from the [Releases](../../releases) page and unzip it.
