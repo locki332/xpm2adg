@@ -46,7 +46,7 @@ class SharedTests(unittest.TestCase):
         self.assertNotEqual(second,original)
         self.assertEqual(original.read_bytes(),self.wav)
         self.assertEqual(second,self.convert('C','Other',changed))
-        self.assertEqual(len(list((self.out/self.src.name).rglob('*.wav'))),2)
+        self.assertEqual(len(list((self.out/self.src.name/'Samples').rglob('*.wav'))),2)
         self.src = self.src.with_name('another pack')
         self.assertNotEqual(self.convert('A','Kick',self.wav),original)
 
@@ -63,6 +63,6 @@ class SharedTests(unittest.TestCase):
             return link(a,b)
         with patch('layout.os.link',side_effect=fail),self.assertRaises(RuntimeError):
             self.convert('B','Kick',changed,catalogs=catalogs)
-        self.assertEqual(list((self.out/self.src.name).rglob('*.wav')),[original])
+        self.assertEqual(list((self.out/self.src.name/'Samples').rglob('*.wav')),[original])
         self.assertEqual(digest_file(original),before)
         self.convert('B','Kick',changed,catalogs=catalogs)

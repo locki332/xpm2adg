@@ -19,7 +19,7 @@ from layout import Skipped
 from preview import INFO
 from runlog import RunLog
 
-VERSION = '2.4'
+VERSION = '2.5'
 DONATE = 'https://ko-fi.com/xpm2adg'
 ISSUES = 'https://github.com/locki332/xpm2adg/issues'
 LICENSES = Path(__file__).with_name('LICENSES.txt')
@@ -263,6 +263,7 @@ class Job(QThread):
 
     def convert_all(self):
         counts, stopped = dict.fromkeys(['성공', '보류', '실패'], 0), False
+        previews = False
         log = RunLog(VERSION, self.output)
         try:
             paths = {}
@@ -288,6 +289,7 @@ class Job(QThread):
                 try:
                     dest, info = build(path, self.output, expansion=expansion, catalogs=catalogs, on_conflict=self.decide, **self.options,
                                        progress=lambda n: self.percent.emit((100*i+n)//total))
+                    previews = previews or ((self.output / expansion.name if expansion else self.output) / INFO / 'Previews').is_dir()
                     self.result = dest.parent if total == 1 else (self.output / expansion.name if expansion and len(self.sources) == 1 else self.output)
                     state = '성공'
                 except Skipped as exc:
@@ -310,8 +312,8 @@ class Job(QThread):
             self.message.emit(log.add('실패', '작업', str(exc)))
         for text in log.summary():
             self.message.emit(text)
-        if counts['성공'] and (self.output / INFO / 'Previews').is_dir():
-            self.message.emit(tr('프리뷰를 들으려면 Live 브라우저의 Add Folder로 저장 폴더를 추가해 줘. 이미 추가했으면 Live를 다시 열어 줘.'))
+        if previews:
+            self.message.emit(tr('프리뷰를 들으려면 저장 폴더 안의 팩 폴더들을 Live 브라우저의 Places에 끌어다 놓아 줘. 이미 추가했으면 Live를 다시 열어 줘.'))
         saved = log.finish()
         self.message.emit(tr(f'로그 저장 · {saved}') if saved else tr('로그 파일을 저장하지 못했어.'))
         self.status.emit((tr('취소함    ') if stopped else '') + '    '.join(f'{tr(k)} {v}' for k, v in counts.items()))

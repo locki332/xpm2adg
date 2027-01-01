@@ -25,7 +25,7 @@ class PreviewTests(unittest.TestCase):
             (self.pack / wav.name).symlink_to(wav)
         self.kit = self.pack / 'Kit.xpm'
         self.kit.write_bytes(SG.read_bytes())
-        self.place = self.out / INFO / 'Previews/Pack/Drums'
+        self.place = self.out / 'Pack' / INFO / 'Previews/Drums'
 
     def convert(self, source=None, **options):
         return build(source or self.kit, self.out, expansion=self.pack, on_conflict=lambda *_: True, **options)
@@ -41,7 +41,8 @@ class PreviewTests(unittest.TestCase):
     def test_made_from_the_pads(self):
         adg, info = self.convert()
         self.assertEqual((info, self.names()), ('', ['Kit.adg.wav']))
-        self.assertEqual(self.place.relative_to(self.out / INFO / 'Previews') / 'Kit.adg', adg.relative_to(self.out))
+        self.assertEqual(self.place.relative_to(self.out / 'Pack' / INFO / 'Previews') / 'Kit.adg', adg.relative_to(self.out / 'Pack'))
+        self.assertFalse((self.out / INFO).exists())  # each expansion has its own
         audio = read_audio(self.place / 'Kit.adg.wav')
         self.assertEqual((audio.channels, audio.rate, audio.bits), (2, 44100, 16))
         self.assertTrue(4 < audio.frames / audio.rate < 12)
@@ -68,10 +69,10 @@ class PreviewTests(unittest.TestCase):
 
     def test_pack_file(self):
         self.convert()
-        settings = self.out / INFO / 'Properties.cfg'
+        settings = self.out / 'Pack' / INFO / 'Properties.cfg'
         first = settings.read_text(encoding='utf-8')
         self.assertTrue(first.startswith('Ableton#04I\n'))
-        self.assertIn('PackDisplayName = "저장 A";', first)
+        self.assertIn('PackDisplayName = "Pack";', first)
         self.convert()
         self.assertEqual(settings.read_text(encoding='utf-8'), first)  # the ID stays
         if os.name != 'nt':  # Windows has no such names
@@ -86,23 +87,27 @@ class PreviewTests(unittest.TestCase):
             for file in files:
                 (self.out / file).parent.mkdir(parents=True)
                 (self.out / file).write_text('PackVendor = "Ableton"')
-            before = sorted((self.out / INFO).rglob('*'))
+            before = sorted(self.out.rglob('Ableton*'))
             adg, info = self.convert()
             self.assertTrue(adg.exists())
-            self.assertEqual((info, sorted((self.out / INFO).rglob('*'))), ('', before))
+            self.assertEqual((info, sorted(self.out.rglob('Ableton*'))), ('', before))
+
+    def test_kit_without_an_expansion(self):
+        adg, _ = build(self.kit, self.out)
+        self.assertTrue((self.out / INFO / 'Previews' / adg.relative_to(self.out).parent / 'Kit.adg.wav').is_file())
 
     def test_failure_keeps_the_kit(self):
         with patch('preview.mix', side_effect=OSError('disk full')):
             adg, info = self.convert()
         self.assertTrue(adg.exists())
         self.assertIn('프리뷰, 만들지 못함: disk full', info)
-        self.assertFalse(list((self.out / INFO).rglob('*.tmp')))
+        self.assertFalse(list(self.out.rglob('*.tmp')))
 
     def test_keygroup(self):
         write_wav(self.pack / 'A.wav', 1)
         source = self.pack / 'Bass.xpm'
         source.write_text('<X><Program type="Keygroup"><Volume>.7</Volume><Instruments>' + zone(0, 127, [{}]) + '</Instruments></Program></X>')
-        self.place = self.out / INFO / 'Previews/Pack/Instruments'
+        self.place = self.out / 'Pack' / INFO / 'Previews/Instruments'
         self.assertEqual(self.convert(source)[1], '')
         self.assertEqual(self.names(), ['Bass.adg.wav'])
 

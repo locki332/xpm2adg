@@ -2,7 +2,7 @@
 
 Checked in Live 12.4.17: a rack gets a preview only inside a Pack. Live takes a folder for a Pack when it is added with
 'Ableton Folder Info/Properties.cfg' inside, and then plays 'Ableton Folder Info/Previews/<path of the rack>.adg.wav' (or .mp3, .ogg).
-Only the info folder at the top of the added folder counts, so everything goes to the top of the output folder.
+Only the info folder at the top of the added folder counts. Every expansion has its own, so each one is a Pack by itself.
 """
 from array import array
 import audioop  # in Python up to 3.12
@@ -25,17 +25,26 @@ MOST_PADS = 16
 FADE = .06
 
 
-def pack_folder(output):
-    """The preview folder of output, which becomes a Pack. None for a folder with other Live data: a User Library, a project, a real Pack."""
-    info = output / INFO
+def of_others(folder):
+    """Whether folder has Live data that did not come from here."""
+    info = folder / INFO
     settings = info / 'Properties.cfg'
     if settings.exists():
-        return info / 'Previews' if f'"{VENDOR}"' in settings.read_text(encoding='utf-8', errors='replace') else None
-    if (output / 'Ableton Project Info').exists() or info.exists() and any(item.name not in ('Previews', '.DS_Store') for item in info.iterdir()):
+        return f'"{VENDOR}"' not in settings.read_text(encoding='utf-8', errors='replace')
+    return (folder / 'Ableton Project Info').exists() or info.exists() and any(item.name not in ('Previews', '.DS_Store') for item in info.iterdir())
+
+
+def pack_folder(root):
+    """The preview folder of root, which becomes a Pack. None for a folder with other Live data: a User Library, a project, a real Pack."""
+    info = root / INFO
+    settings = info / 'Properties.cfg'
+    if of_others(root) or of_others(root.parent):
         return None
+    if settings.exists():
+        return info / 'Previews'
     info.mkdir(parents=True, exist_ok=True)
-    name = (output.name or VENDOR).replace('\\', ' ').replace('"', "'")
-    # Live tells Packs apart by this ID, so every output folder has its own.
+    name = (root.name or VENDOR).replace('\\', ' ').replace('"', "'")
+    # Live tells Packs apart by this ID, so every folder has its own.
     settings.write_bytes((f'Ableton#04I\n\nFolderConfigData\n{{\n  String PackUniqueID = "xpm2adg.{uuid.uuid4()}";\n  String PackDisplayName = "{name}";\n'
                         f'  String PackVendor = "{VENDOR}";\n  Int PackMinorVersion = 0;\n  Int PackMajorVersion = 1;\n  Int PackRevision = 1;\n}}\n').encode())
     return info / 'Previews'
@@ -160,10 +169,10 @@ def key_events(voices):
     return events
 
 
-def add(source, output, adg, events):
-    """Puts the preview of a finished rack in place. Returns what went wrong, if anything: the rack is fine without it."""
+def add(source, root, adg, events):
+    """Puts the preview of a finished rack in place: adg is its path in root, the folder of the expansion. Returns what went wrong, if anything: the rack is fine without it."""
     try:
-        folder = pack_folder(output)
+        folder = pack_folder(root)
         if folder is None:
             return ''
         base = folder / adg

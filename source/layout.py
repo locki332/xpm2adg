@@ -22,6 +22,7 @@ class Pack:
             if group.parts and group.parts[0].casefold() == kind.casefold():
                 group = Path(*group.parts[1:])
         self.output = output
+        self.base = base
         self.root = output / base
         if self.root == origin or origin in self.root.parents or self.root in origin.parents:
             raise ValueError('원본과 별도인 저장 폴더를 선택해 줘')

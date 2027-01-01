@@ -43,7 +43,7 @@ Download the zip for your system from the [Releases](../../releases) page and un
 
 **Mac:** Move the app to your Applications folder and open it. The app is not signed by Apple, so macOS blocks it the first time. Open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**. You only do this once.
 
-**Windows:** Keep the whole folder together and open `XPM2ADG 2.4.exe` in it. The app is not signed, so Windows may show a blue warning the first time. Click **More info > Run anyway**.
+**Windows:** Keep the whole folder together and open `XPM2ADG 2.5.exe` in it. The app is not signed, so Windows may show a blue warning the first time. Click **More info > Run anyway**.
 
 ## Use
 
@@ -61,27 +61,30 @@ The app is in Korean on a Korean system and in English everywhere else. The butt
 XPM2ADG makes one pack out of each folder that you add. If your expansions are all in one folder, such as `MPC Content`, open it, select the expansions in it and add those. You can add many at once: hold ⌘ or Shift in the Mac's folder window, or select them in Finder or Explorer and drop them on the window.
 
 ```
-Output folder                  <- add this one to Live
-├─ Ableton Folder Info         <- the previews
-├─ Deep House
+Output folder
+├─ Deep House                  <- add this one to Live
+│  ├─ Ableton Folder Info      <- the previews
 │  ├─ Drums                    <- the racks
 │  ├─ Samples
 │  └─ Reports
-└─ Korg M1
+└─ Korg M1                     <- and this one
+   ├─ Ableton Folder Info
    ├─ Instruments              <- the racks
    ├─ Samples
    └─ Reports
 ```
 
-This way each expansion keeps its own racks and samples, so it is easy to find, convert again or delete. If you add `MPC Content` itself, the kits still work and have previews, but all expansions end up in one pack with their samples mixed together.
+This way each expansion is a pack of its own in Live, with its own racks, samples and previews, so it is easy to find, move, convert again or delete. If you add `MPC Content` itself, the kits still work and have previews, but all expansions end up in one pack with their samples mixed together.
 
 ### Previews
 
-Live plays previews only for folders that it knows as a Pack, so XPM2ADG makes your output folder one. In Live's browser click **Add Folder…** and choose **the output folder itself**, not a folder inside it. It shows up under **Packs**, and a click on a kit plays its preview.
+Live plays previews only for folders that it knows as a Pack, so XPM2ADG makes one out of each expansion. Open the output folder in Finder or Explorer, select the **expansion folders** in it and drag them onto **Places** in Live's browser, just above **Add Folder…**. They show up under **Packs**, and a click on a kit plays its preview. **Add Folder…** works too, but takes one folder at a time.
 
-- If you added the folder before it had previews, remove it from the sidebar and add it again.
+- Do not add the output folder that holds them all: Live finds no previews that way. Only if you converted single XPMs instead of folders, the output folder itself is the pack.
+- If you added a folder before it had previews, remove it from the sidebar and add it again.
+- Version 2.4 put all previews at the top of the output folder. Kits from 2.4 keep working that way. To get a pack for each expansion, convert them again with 2.5 into a new output folder.
 - Live looks for new kits in a Pack only when it starts. Restart it after converting more.
-- **Uninstall Live Pack** in Live moves the whole folder with your converted kits to the trash.
+- **Uninstall Live Pack** in Live moves the whole folder of that expansion, with your converted kits, to the trash.
 - A preview made from the samples is dry: it has no filters and no effects.
 - There are no previews in the User Library or in a Live project folder.
 

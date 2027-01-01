@@ -682,6 +682,6 @@ def build(source, output, separate=False, level=-DEFAULT_HEADROOM_DB, progress=l
             writer.writeheader()
             writer.writerows(rows)
         samples.publish()
-    no_preview = preview.add(source, output, pack.adg, lambda: preview.drum_events(heard))
+    no_preview = preview.add(source, pack.root, pack.adg.relative_to(pack.base), lambda: preview.drum_events(heard))
     progress(100)
     return output / pack.adg, problem_text(pack.adg, rows, kit_left, no_preview)
