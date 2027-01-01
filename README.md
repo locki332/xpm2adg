@@ -14,6 +14,7 @@ XPM2ADG is free. If it saves you time, you can support it on [Ko-fi](https://ko-
 - **Keygroup programs** become an Instrument Rack with Sampler: key and velocity zones, root notes, envelopes, filters, LFOs, the modulation wheel, mono and polyphony.
 - **Insert effects** are replaced by stock Live devices with settings matched to the MPC.
 - **Whole expansions at once.** Choose a folder and every program in it is converted. Samples are copied and shared between the kits of an expansion, and your original files are not changed.
+- **Previews in Live's browser.** A kit keeps the preview that came with it. Kits without one get a short preview made from their samples.
 - **A log** lists only what failed or sounds different from the MPC.
 
 ## It is not a 100 % copy
@@ -42,7 +43,7 @@ Download the zip for your system from the [Releases](../../releases) page and un
 
 **Mac:** Move the app to your Applications folder and open it. The app is not signed by Apple, so macOS blocks it the first time. Open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**. You only do this once.
 
-**Windows:** Keep the whole folder together and open `XPM2ADG 2.3.exe` in it. The app is not signed, so Windows may show a blue warning the first time. Click **More info > Run anyway**.
+**Windows:** Keep the whole folder together and open `XPM2ADG 2.4.exe` in it. The app is not signed, so Windows may show a blue warning the first time. Click **More info > Run anyway**.
 
 ## Use
 
@@ -50,6 +51,16 @@ Download the zip for your system from the [Releases](../../releases) page and un
 2. Choose an output folder. It must be outside your original kits. On Windows take a short path such as `D:\XPM2ADG`, because it stops at 260 characters.
 3. Click **Convert**. macOS may ask for access to the folders.
 4. Drag the `.adg` files into Live. Keep the `Samples` folder next to them, because the racks use the WAVs in it.
+
+### Previews
+
+Live plays previews only for folders that it knows as a Pack, so XPM2ADG makes your output folder one. In Live's browser click **Add Folder…** and choose **the output folder itself**, not a folder inside it. It shows up under **Packs**, and a click on a kit plays its preview.
+
+- If you added the folder before it had previews, remove it from the sidebar and add it again.
+- Live looks for new kits in a Pack only when it starts. Restart it after converting more.
+- **Uninstall Live Pack** in Live moves the whole folder with your converted kits to the trash.
+- A preview made from the samples is dry: it has no filters and no effects.
+- There are no previews in the User Library or in a Live project folder.
 
 You can cancel at any time. To go on later, start again and choose **Skip** for the kits that are already there.
 

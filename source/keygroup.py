@@ -20,6 +20,7 @@ from engine import (DEFAULT_HEADROOM_DB, Empty, FILTER_FAMILY, FILTER_LEFT_OUT, 
                     assigned_name, cutoff_hz, envelope_ms, fader_db, note_on_envelope, playback_direction, playback_range, plays_note_on,
                     problem_text, round_robin, set_file_ref)
 from layout import Pack
+import preview
 from reverse_pcm import peak_db, read_audio
 from samples import KitSamples
 from warp import sample_tune, wave_hints
@@ -903,7 +904,7 @@ def build(source, output, level=-DEFAULT_HEADROOM_DB, progress=lambda n: None, e
         group['expected'] = []
     program_db = fader_db(program.findtext('Volume'))
     program_pan = 2 * number(program, 'Pan', .5) - 1
-    zones, peaks = [], {}
+    zones, peaks, heard = [], {}, []
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output, prefix='.xpm2adg-') as scratch:
         assembly = Path(scratch)
@@ -975,6 +976,8 @@ def build(source, output, level=-DEFAULT_HEADROOM_DB, progress=lambda n: None, e
                 group['parts'].append(part)
                 zones.append(dict(part=part, keys=(low, high), vel=(max(1, soft), max(1, hard)), gain=gain_db,
                                   power=10 ** (peak / 10), turn=member[label] if group['play'] else None))
+                heard.append(dict(file=output / relative, start=start, end=end, loop=loop, gain=gain_db, pan=max(-1, min(1, pan)), keys=(low, high),
+                                  vel=(max(1, soft), max(1, hard)), root=root, cents=cents, turn=member[label] if group['play'] else None))
                 group['expected'].append((low, high, max(1, soft), max(1, hard), pack.reference(relative).as_posix(), start, end))
                 rows.append(dict(Pad=label, Status='Rack', Layer=layer.get('number'), LowNote=low, HighNote=high,
                                  VelStart=soft, VelEnd=hard, RootNote=stored, LiveRoot=root - semitones,
@@ -1092,5 +1095,6 @@ def build(source, output, level=-DEFAULT_HEADROOM_DB, progress=lambda n: None, e
             writer.writeheader()
             writer.writerows(rows)
         samples.publish()
+    no_preview = preview.add(source, output, pack.adg, lambda: preview.key_events(heard))
     progress(100)
-    return output / pack.adg, problem_text(pack.adg, rows, effects_left)
+    return output / pack.adg, problem_text(pack.adg, rows, effects_left, no_preview)

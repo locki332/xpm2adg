@@ -16,9 +16,10 @@ from engine import Empty
 from lang import tr
 import lang
 from layout import Skipped
+from preview import INFO
 from runlog import RunLog
 
-VERSION = '2.3'
+VERSION = '2.4'
 DONATE = 'https://ko-fi.com/xpm2adg'
 ISSUES = 'https://github.com/locki332/xpm2adg/issues'
 LICENSES = Path(__file__).with_name('LICENSES.txt')
@@ -309,6 +310,8 @@ class Job(QThread):
             self.message.emit(log.add('실패', '작업', str(exc)))
         for text in log.summary():
             self.message.emit(text)
+        if counts['성공'] and (self.output / INFO / 'Previews').is_dir():
+            self.message.emit(tr('프리뷰를 들으려면 Live 브라우저의 Add Folder로 저장 폴더를 추가해 줘. 이미 추가했으면 Live를 다시 열어 줘.'))
         saved = log.finish()
         self.message.emit(tr(f'로그 저장 · {saved}') if saved else tr('로그 파일을 저장하지 못했어.'))
         self.status.emit((tr('취소함    ') if stopped else '') + '    '.join(f'{tr(k)} {v}' for k, v in counts.items()))

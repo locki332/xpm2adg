@@ -13,6 +13,7 @@ import time
 from gui import Window, QApplication, QFileDialog, QSettings
 from engine import build, Pending, digest_file
 from made_kit import write_kit
+from preview import INFO
 
 MADE = tempfile.TemporaryDirectory()
 SG = write_kit(Path(MADE.name).resolve())  # a kit of plain tones
@@ -61,7 +62,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(branches),pads)
         self.assertEqual(len(tree.findall('.//SampleRef')),refs)
         self.assertEqual(sum(len(b.findall('.//SampleRef'))>1 for b in branches),layered)
-        self.assertEqual(len([p for p in moved.rglob('*') if p.suffix.lower()=='.wav']), waves)
+        self.assertEqual(len([p for p in moved.rglob('*') if p.suffix.lower()=='.wav' and INFO not in p.parts]), waves)
         for ref in tree.findall('.//SampleRef/FileRef/RelativePath'):
             self.assertTrue((moved/'Drums'/ref.get('Value')).is_file())
         with (moved/'Reports'/(path.stem+'.csv')).open(encoding='utf-8-sig') as f:

@@ -5,6 +5,7 @@ from lang import tr
 import vocal
 from warp import apply_warp, detect, is_phrase, rex_points, sample_tune, wave_hints
 from layout import Pack
+import preview
 from reverse_pcm import peak_db, read_audio
 from samples import KitSamples, digest_file
 import gzip
@@ -187,7 +188,7 @@ EFFECT_REASON = {'필터 애프터터치': 'MPC에서도 패드로 누를 때만
                  'Mother Ducker': '신호를 줄 패드가 없어서 뺌', fx.KEY_INPUT: '신호를 줄 패드가 없어서 뺌'}
 
 
-def problem_text(adg, rows, kit_left):
+def problem_text(adg, rows, kit_left, no_preview=''):
     """'Drums/Kit.adg · (A13 Vocal 1 [...], reason)' for what differs from MPC; empty for a clean kit."""
     found = []
     for row in rows:
@@ -199,6 +200,8 @@ def problem_text(adg, rows, kit_left):
         for name in filter(None, (row.get('EffectsLeftOut') or '').split(' + ')):
             found.append((row['Pad'], tr(name), EFFECT_REASON.get(name, 'Live로 옮길 수 없어서 뺌')))
     found += [('킷 전체', tr(name), EFFECT_REASON.get(name, 'Live로 옮길 수 없어서 뺌')) for name in kit_left]
+    if no_preview:
+        found.append(('킷 전체', tr('프리뷰'), f'만들지 못함: {tr(no_preview)}'))
     if not found:
         return ''
     # Layers of one pad repeat its filter and effects.
@@ -348,7 +351,7 @@ def build(source, output, separate=False, level=-DEFAULT_HEADROOM_DB, progress=l
     program_db = fader_db(program.findtext('Volume'))
     rows = []
     volumes, chains = [], []
-    zones, boosts, samplers = {}, {}, {}
+    zones, boosts, samplers, heard = {}, {}, {}, []
     expected = {}
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output, prefix='.xpm2adg-') as scratch:
@@ -565,6 +568,9 @@ def build(source, output, separate=False, level=-DEFAULT_HEADROOM_DB, progress=l
                 layer_pan = 2 * float(layer.findtext('Pan')) - 1
                 gain_db = pad_db + 20 * math.log10(layer_gain) if layer_gain else -math.inf
                 volumes.append((part if rotate else simpler, rows[-1], gain_db, gain_db + peak_db(target, audio, start, end)))
+                if low <= 100 <= high and not (rotate and index):
+                    heard.append(dict(pad=number, file=output / relative, start=start, end=end, gain=gain_db, pan=max(-1, min(1, pad_pan + layer_pan)),
+                                      cents=0 if live_mode != 'Off' else cents, seconds=(end - start + 1) / rate))
                 zones[label] = zones.get(label, []) + [(low, high)]
                 boosts[label] = VELOCITY_BOOST * VELOCITY_SCALE * sensitivity
                 if rotate:
@@ -676,5 +682,6 @@ def build(source, output, separate=False, level=-DEFAULT_HEADROOM_DB, progress=l
             writer.writeheader()
             writer.writerows(rows)
         samples.publish()
+    no_preview = preview.add(source, output, pack.adg, lambda: preview.drum_events(heard))
     progress(100)
-    return output / pack.adg, problem_text(pack.adg, rows, kit_left)
+    return output / pack.adg, problem_text(pack.adg, rows, kit_left, no_preview)

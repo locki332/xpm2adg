@@ -111,7 +111,7 @@ class Keygroup(unittest.TestCase):
                                                   + zone(0, 127, [{}]) + '</Instruments></Program></X>')
         for source in ('Kit.xpm', 'Instruments/Kit.xpm'):
             convert(pack / source, home / 'out', expansion=pack, separate=False, auto_warp=True)
-        found = {p.relative_to(home / 'out/Pack').as_posix() for p in (home / 'out').rglob('Kit.*')}
+        found = {p.relative_to(home / 'out/Pack').as_posix() for p in (home / 'out/Pack').rglob('Kit.*')}
         self.assertEqual(found, {'Drums/Kit.adg', 'Instruments/Kit.adg', 'Reports/Kit.csv', 'Reports/Instruments/Kit.csv'})
 
     def test_transpose(self):

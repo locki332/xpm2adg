@@ -25,7 +25,7 @@ EN = {
     '게이트는 빼고 리버브만 옮김': 'converted without its gate', 'Live에 없는 길이라 절반이나 두 배로 옮김': 'Live has no such length, so it is halved or doubled',
     '모든 스텝을 같은 세기로 옮김': 'all steps have the same level', '신호를 줄 패드가 없어서 뺌': 'left out, no pad feeds it',
     'Live로 옮길 수 없어서 뺌': 'left out, Live has no counterpart', 'WAV 파일이 없어서 비움': 'WAV file missing, left empty',
-    '비슷한 Live 필터가 없어서 끔': 'turned off, Live has no similar filter',
+    '비슷한 Live 필터가 없어서 끔': 'turned off, Live has no similar filter', '프리뷰': 'Preview', '만들지 못함: {}': 'could not be made: {}',
     # kits that cannot be converted
     '엔벌로프 범위 오류 {}': 'Envelope out of range: {}', '{} · OneShot={} · TriggerMode={} 미지원': '{} · OneShot={} · TriggerMode={} is not supported',
     '{} · 서스테인 범위 오류 {}': '{} · Sustain out of range: {}', '지원하지 않는 샘플 · {}': 'Unsupported sample · {}',
@@ -59,6 +59,8 @@ EN = {
     '문제 없음': 'No problems', '샘플이 없는 빈 프로그램이라서 넘어감 · {}개': 'Passed over, empty programs without samples · {}',
     '드럼이나 키그룹이 아니라서 넘어감 · ': 'Passed over, neither drum nor keygroup · ', '{} {}개': '{1} {0}', '저장  {}': 'Output  {}', '결과  ': 'Result  ',
     '로그 저장 · {}': 'Log saved · {}', '로그 파일을 저장하지 못했어.': 'The log file could not be saved.', '{}개 중 {}개까지 하고 멈춤': 'Stopped after {1} of {0}',
+    '프리뷰를 들으려면 Live 브라우저의 Add Folder로 저장 폴더를 추가해 줘. 이미 추가했으면 Live를 다시 열어 줘.':
+        "To hear previews, add the output folder with Add Folder in Live's browser. If it is there already, restart Live.",
     '선택한 위치에 XPM 파일이 없어': 'There are no XPM files in what you chose',
     # window
     '익스팬션 폴더 선택': 'Choose expansion folders', '폴더 선택': 'Choose', '익스팬션 폴더를 선택해 줘. ⌘ 또는 Shift로 여러 팩을 고를 수 있어.': 'Choose expansion folders. Hold ⌘ or Shift to pick several.',
